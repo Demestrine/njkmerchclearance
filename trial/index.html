@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NURSE JUDY MERCH</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .bag-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .bag-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            transition: all 0.3s ease;
+        }
+        .whatsapp-btn:hover {
+            background: linear-gradient(135deg, #128C7E, #075E54);
+            transform: scale(1.05);
+        }
+        .bag-image {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-pink-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-6">
+            <div class="text-center">
+                <h1 class="text-4xl font-bold text-gray-800 mb-2">NURSE JUDY MERCH</h1>
+                <p class="text-gray-600">Discover your perfect merch - Contact us on WhatsApp!</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Bags Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="bagsGrid">
+            <!-- Bags will be populated by JavaScript -->
+        </div>
+    </main>
+
+    <!-- WhatsApp Contact Info -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <div class="bg-green-500 text-white px-4 py-2 rounded-full shadow-lg flex items-center space-x-2">
+            <span class="text-2xl">📱</span>
+            <span class="font-semibold">+254 79652</span>
+        </div>
+    </div>
+
+    <script>
+        // Sample merch data with image paths
+        const bags = [
+            {
+                id: 1,
+                name: "Classic Leather Handbag",
+                price: "KSh 4,500",
+                image: "images/bag1.jpg",
+                description: "Elegant brown leather handbag perfect for daily use",
+                features: ["Genuine leather", "Multiple compartments", "Adjustable strap"]
+            },
+            {
+                id: 2,
+                name: "Designer Tote Bag",
+                price: "KSh 3,200",
+                image: "images/bag2.jpg",
+                description: "Spacious tote bag ideal for work and shopping",
+                features: ["Large capacity", "Durable material", "Comfortable handles"]
+            },
+            {
+                id: 3,
+                name: "Luxury Evening Clutch",
+                price: "KSh 2,800",
+                image: "images/bag3.jpg",
+                description: "Sophisticated clutch for special occasions",
+                features: ["Premium finish", "Compact design", "Chain strap included"]
+            },
+            {
+                id: 4,
+                name: "Travel Backpack",
+                price: "KSh 5,500",
+                image: "images/bag4.jpg",
+                description: "Durable backpack perfect for travel and adventures",
+                features: ["Water resistant", "Multiple pockets", "Padded straps"]
+            },
+            {
+                id: 5,
+                name: "Crossbody Messenger",
+                price: "KSh 3,800",
+                image: "images/bag5.jpg",
+                description: "Stylish crossbody bag for everyday convenience",
+                features: ["Adjustable strap", "Secure zipper", "Lightweight design"]
+            },
+            {
+                id: 6,
+                name: "Vintage Satchel",
+                price: "KSh 4,200",
+                image: "images/bag6.jpg",
+                description: "Classic satchel with vintage charm",
+                features: ["Retro styling", "Quality hardware", "Roomy interior"]
+            },
+            {
+                id: 7,
+                name: "Nurse Judy Tote",
+                price: "KSh 3,500",
+                image: "images/bag7.jpg",
+                description: "Special edition Nurse Judy tote bag",
+                features: ["Exclusive design", "Spacious interior", "Comfortable handles"]
+            },
+            {
+                id: 8,
+                name: "Medical Crossbody",
+                price: "KSh 3,900",
+                image: "images/bag8.jpg",
+                description: "Practical crossbody for medical professionals",
+                features: ["Multiple pockets", "Easy access", "Durable material"]
+            },
+            {
+                id: 9,
+                name: "Scrub Cap Collection",
+                price: "KSh 1,200",
+                image: "images/bag9.jpg",
+                description: "Stylish and comfortable scrub caps",
+                features: ["Various designs", "Comfortable fit", "Easy to clean"]
+            },
+            {
+                id: 10,
+                name: "Nurse Lanyard",
+                price: "KSh 800",
+                image: "images/bag10.jpg",
+                description: "Functional lanyard for ID badges",
+                features: ["Breakaway safety", "Durable material", "Multiple colors"]
+            },
+            {
+                id: 11,
+                name: "Stethoscope Case",
+                price: "KSh 2,500",
+                image: "images/bag11.jpg",
+                description: "Protective case for your stethoscope",
+                features: ["Padded interior", "Durable exterior", "Compact design"]
+            },
+            {
+                id: 12,
+                name: "Medical Backpack",
+                price: "KSh 5,800",
+                image: "images/bag12.jpg",
+                description: "Professional backpack for medical gear",
+                features: ["Multiple compartments", "Water resistant", "Comfortable straps"]
+            },
+            {
+                id: 13,
+                name: "Nurse Judy Hoodie",
+                price: "KSh 3,200",
+                image: "images/bag13.jpg",
+                description: "Comfortable hoodie with Nurse Judy branding",
+                features: ["Soft material", "Various sizes", "Cozy fit"]
+            },
+            {
+                id: 14,
+                name: "Medical Tote",
+                price: "KSh 4,000",
+                image: "images/bag14.jpg",
+                description: "Spacious tote for medical supplies",
+                features: ["Easy to clean", "Multiple pockets", "Durable construction"]
+            },
+            {
+                id: 15,
+                name: "Compression Socks",
+                price: "KSh 1,500",
+                image: "images/bag15.jpg",
+                description: "Comfortable compression socks for long shifts",
+                features: ["Various colors", "Multiple sizes", "Comfortable fit"]
+            },
+            {
+                id: 16,
+                name: "Nurse Water Bottle",
+                price: "KSh 1,800",
+                image: "images/bag16.jpg",
+                description: "Insulated water bottle with Nurse Judy design",
+                features: ["Keeps drinks cold", "Durable construction", "Easy to clean"]
+            },
+            {
+                id: 17,
+                name: "Medical Pouch",
+                price: "KSh 2,200",
+                image: "images/bag17.jpg",
+                description: "Compact pouch for medical essentials",
+                features: ["Multiple compartments", "Easy to clean", "Durable material"]
+            },
+            {
+                id: 18,
+                name: "Nurse Judy T-Shirt",
+                price: "KSh 2,000",
+                image: "images/bag18.jpg",
+                description: "Comfortable t-shirt with Nurse Judy branding",
+                features: ["Soft cotton", "Various sizes", "Machine washable"]
+            },
+            {
+                id: 19,
+                name: "Medical Organizer",
+                price: "KSh 3,600",
+                image: "images/bag19.jpg",
+                description: "Organizer for medical tools and supplies",
+                features: ["Multiple compartments", "Durable material", "Easy to clean"]
+            },
+            {
+                id: 20,
+                name: "Nurse Badge Reel",
+                price: "KSh 900",
+                image: "images/bag20.jpg",
+                description: "Stylish badge reel for ID cards",
+                features: ["Retractable cord", "Various designs", "Durable construction"]
+            },
+            {
+                id: 21,
+                name: "Medical Fanny Pack",
+                price: "KSh 2,800",
+                image: "images/bag21.jpg",
+                description: "Practical fanny pack for medical essentials",
+                features: ["Multiple pockets", "Adjustable strap", "Easy access"]
+            },
+            {
+                id: 22,
+                name: "Nurse Judy Mug",
+                price: "KSh 1,500",
+                image: "images/bag22.jpg",
+                description: "Ceramic mug with Nurse Judy design",
+                features: ["Dishwasher safe", "Comfortable handle", "Holds 12oz"]
+            },
+            {
+                id: 23,
+                name: "Medical Duffel",
+                price: "KSh 4,500",
+                image: "images/bag23.jpg",
+                description: "Spacious duffel bag for medical gear",
+                features: ["Multiple compartments", "Durable material", "Comfortable strap"]
+            },
+            {
+                id: 24,
+                name: "Nurse Pen Light",
+                price: "KSh 1,200",
+                image: "images/bag24.jpg",
+                description: "Professional pen light for medical use",
+                features: ["Bright LED", "Pocket clip", "Long battery life"]
+            },
+            {
+                id: 25,
+                name: "Medical Waist Pack",
+                price: "KSh 3,300",
+                image: "images/bag25.jpg",
+                description: "Convenient waist pack for medical tools",
+                features: ["Multiple pockets", "Adjustable belt", "Easy access"]
+            },
+            {
+                id: 26,
+                name: "Nurse Judy Keychain",
+                price: "KSh 700",
+                image: "images/bag26.jpg",
+                description: "Decorative keychain with Nurse Judy theme",
+                features: ["Durable material", "Various designs", "Compact size"]
+            },
+            {
+                id: 27,
+                name: "Medical Shoulder Bag",
+                price: "KSh 3,800",
+                image: "images/bag27.jpg",
+                description: "Professional shoulder bag for medical supplies",
+                features: ["Multiple compartments", "Adjustable strap", "Durable material"]
+            },
+            {
+                id: 28,
+                name: "Nurse Notebook",
+                price: "KSh 1,000",
+                image: "images/bag28.jpg",
+                description: "Notebook with Nurse Judy design",
+                features: ["Lined pages", "Durable cover", "Pocket for notes"]
+            },
+            {
+                id: 29,
+                name: "Medical Messenger",
+                price: "KSh 4,200",
+                image: "images/bag29.jpg",
+                description: "Professional messenger bag for medical professionals",
+                features: ["Spacious interior", "Multiple pockets", "Comfortable strap"]
+            },
+            {
+                id: 30,
+                name: "Nurse Judy Sticker Pack",
+                price: "KSh 600",
+                image: "images/bag30.jpg",
+                description: "Collection of Nurse Judy themed stickers",
+                features: ["Various designs", "Water resistant", "Easy to apply"]
+            }
+        ];
+
+        // WhatsApp number (formatted for international use)
+        const whatsappNumber = "254796523141";
+
+        // Function to create bag cards
+        function createBagCard(bag) {
+            // Ensure features is always an array
+            const features = bag.features || ["Quality material", "Durable construction", "Professional design"];
+            
+            return `
+                <div class="bag-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="p-6">
+                        <div class="text-center mb-4">
+                            <div class="mb-4">
+                                <img src="${bag.image}" alt="${bag.name}" class="bag-image rounded-lg mx-auto" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZTVlNWU1Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkltYWdlIE5vdCBGb3VuZDwvdGV4dD48L3N2Zz4='">
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">${bag.name}</h3>
+                            <p class="text-2xl font-bold text-purple-600 mb-3">${bag.price}</p>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4 text-center">${bag.description}</p>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-gray-800 mb-2">Features:</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                ${features.map(feature => `<li class="flex items-center"><span class="text-green-500 mr-2">✓</span>${feature}</li>`).join('')}
+                            </ul>
+                        </div>
+                        
+                        <button 
+                            onclick="contactWhatsApp('${bag.name}', '${bag.price}')"
+                            class="whatsapp-btn w-full text-white font-bold py-3 px-6 rounded-xl flex items-center justify-center space-x-2"
+                        >
+                            <span class="text-xl">💬</span>
+                            <span>Order via WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Function to send message to WhatsApp
+        function contactWhatsApp(bagName, price) {
+            const message = `Hi! I'm interested in the ${bagName} (${price}). Could you please provide more details about availability and delivery?`;
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            
+            // Open WhatsApp in a new tab
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // Populate the bags grid
+        function populateBags() {
+            const bagsGrid = document.getElementById('bagsGrid');
+            bagsGrid.innerHTML = bags.map(bag => createBagCard(bag)).join('');
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            populateBags();
+        });
+    </script>
+</body>
+</html>
